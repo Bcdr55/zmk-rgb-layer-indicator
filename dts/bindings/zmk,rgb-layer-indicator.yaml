@@ -1,0 +1,25 @@
+# Copyright (c) 2026 Engin Al
+# SPDX-License-Identifier: MIT
+
+description: |
+  Shows a color on the RGB underglow while a layer is active, then restores the underglow
+  (on/off, color, effect) when the layer turns off. One child node per layer; if several are
+  active, the highest layer wins.
+
+compatible: "zmk,rgb-layer-indicator"
+
+child-binding:
+  description: Indicator for one layer
+  properties:
+    layer:
+      type: int
+      required: true
+      description: Layer number.
+    color-hsb:
+      type: array
+      required: true
+      description: Hue (0-360), saturation (0-100), brightness (0-100), e.g. <270 100 50>.
+    effect:
+      type: int
+      default: 0
+      description: Underglow effect while shown. 0 solid, 1 breathe, 2 spectrum, 3 swirl.
