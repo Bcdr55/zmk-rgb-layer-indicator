@@ -23,3 +23,8 @@ child-binding:
       type: int
       default: 0
       description: Underglow effect while shown. 0 solid, 1 breathe, 2 spectrum, 3 swirl.
+    leds:
+      type: array
+      description: |
+        Only paint these LED indexes (solid color), on top of the untouched underglow. Needs
+        zmk-rgb-led-overlay; `effect` doesn't apply then. Without it, the whole underglow is used.

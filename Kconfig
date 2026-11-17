@@ -5,3 +5,8 @@ config ZMK_RGB_LAYER_INDICATOR
     default y
     depends on DT_HAS_ZMK_RGB_LAYER_INDICATOR_ENABLED
     depends on ZMK_RGB_UNDERGLOW
+
+config ZMK_RGB_LAYER_INDICATOR_OVERLAY_SLOT
+    int "zmk-rgb-led-overlay slot for indicators with leds (higher slots are drawn on top)"
+    default 0
+    depends on ZMK_RGB_LAYER_INDICATOR && ZMK_RGB_LED_OVERLAY

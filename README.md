@@ -13,6 +13,10 @@ ZMK saves the underglow state to flash about a minute after a change, so a long 
 saved. While an indicator is showing, this module also saves the previous state, and puts it back
 at boot if the keyboard restarted (power loss, deep sleep) in the middle of an indicator.
 
+**Only some LEDs:** with [zmk-rgb-led-overlay](https://github.com/casab/zmk-rgb-led-overlay)
+installed, give an indicator `leds = <...>` and only those LEDs show its color (solid), drawn on
+top of your untouched underglow. Nothing is changed, saved or restored then.
+
 ## Add it to your zmk-config
 
 1. `config/west.yml`:
@@ -47,6 +51,7 @@ at boot if the keyboard restarted (power loss, deep sleep) in the middle of an i
            gaming {
                layer = <1>;
                color-hsb = <270 100 50>;   // hue 0-360, saturation 0-100, brightness 0-100
+               leds = <4 5>;               // optional, needs zmk-rgb-led-overlay
            };
            numpad {
                layer = <5>;
@@ -63,12 +68,19 @@ at boot if the keyboard restarted (power loss, deep sleep) in the middle of an i
 | --- | --- | --- | --- |
 | `layer` | int | required | Layer number. |
 | `color-hsb` | array | required | `<hue saturation brightness>`. |
-| `effect` | int | 0 | 0 solid, 1 breathe, 2 spectrum, 3 swirl. |
+| `effect` | int | 0 | 0 solid, 1 breathe, 2 spectrum, 3 swirl (whole-underglow indicators only). |
+| `leds` | array | none | Only paint these LEDs, through zmk-rgb-led-overlay. |
+
+## Kconfig
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `CONFIG_ZMK_RGB_LAYER_INDICATOR_OVERLAY_SLOT` | 0 | zmk-rgb-led-overlay slot for indicators with `leds`. |
 
 ## Notes
 
-- RGB changes made while an indicator is showing (brightness, hue, ...) apply to the indicator and
-  are undone when it ends.
+- RGB changes made while a whole-underglow indicator is showing (brightness, hue, ...) apply to
+  the indicator and are undone when it ends. Indicators with `leds` don't have this problem.
 - Works with `CONFIG_ZMK_RGB_UNDERGLOW_AUTO_OFF_IDLE`: the LEDs still turn off when idle.
 - Momentary layers work too, but the LEDs will change every time you hold the key.
 
