@@ -13,7 +13,7 @@
 
 #if DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT)
 
-#define NUM_LAYER 3 /* your NUM layer number, counting from 0 */
+#define NUM_LAYER 5 /* your NUM layer number, counting from 0 */
 #define NUM_LED 21  /* LED index on the right half */
 #define SLOT 1      /* overlay slot not used by your other indicators */
 
