@@ -43,7 +43,7 @@ struct layer_indicator {
     uint8_t effect;
     // LEDs to paint through zmk-rgb-led-overlay; none means the whole underglow.
     const uint8_t *leds;
-    uint8_t num_leds;
+    uint8_t fun_leds;
 };
 
 #define LEDS_NAME(node) _CONCAT(indicator_leds_, DT_DEP_ORD(node))
@@ -71,7 +71,7 @@ DT_INST_FOREACH_CHILD(0, LEDS_ARRAY)
 static const struct layer_indicator indicators[] = {DT_INST_FOREACH_CHILD(0, INDICATOR)};
 
 static bool paints_leds(const struct layer_indicator *indicator) {
-    return IS_ENABLED(CONFIG_ZMK_RGB_LED_OVERLAY) && indicator->num_leds > 0;
+    return IS_ENABLED(CONFIG_ZMK_RGB_LED_OVERLAY) && indicator->fun_leds > 0;
 }
 
 // The underglow state from before the indicator took over.
@@ -117,7 +117,7 @@ static void update_led_indicators(void) {
             }
             struct led_rgb color = zmk_led_overlay_hsb(indicator->color.h, indicator->color.s,
                                                        indicator->color.b);
-            for (uint8_t l = 0; l < indicator->num_leds; l++) {
+            for (uint8_t l = 0; l < indicator->fun_leds; l++) {
                 zmk_led_overlay_set(CONFIG_ZMK_RGB_LAYER_INDICATOR_OVERLAY_SLOT,
                                     indicator->leds[l], color);
             }
