@@ -1,9 +1,9 @@
 /*
- * Lights one LED on the right half while the NUM layer is active.
+ * Lights one LED on the right half while the FUN layer is active.
  * The left half watches the layer and sends on/off to the right half,
  * which draws the LED through zmk-rgb-led-overlay.
  */
-#define DT_DRV_COMPAT zmk_behavior_num_led
+#define DT_DRV_COMPAT zmk_behavior_fun_led
 
 #include <zephyr/device.h>
 #include <zephyr/kernel.h>
@@ -13,13 +13,13 @@
 
 #if DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT)
 
-#define NUM_LAYER 3 /* your NUM layer number, counting from 0 */
+#define FUN_LAYER 4 /* your FUN layer number, counting from 0 */
 #define NUM_LED 21  /* LED index on the right half */
 #define SLOT 1      /* overlay slot not used by your other indicators */
 
 static int pressed(struct zmk_behavior_binding *binding,
                    struct zmk_behavior_binding_event event) {
-    zmk_led_overlay_set(SLOT, NUM_LED, zmk_led_overlay_hsb(190, 100, 30));
+    zmk_led_overlay_set(SLOT, FUN_LED, zmk_led_overlay_hsb(190, 100, 30));
     zmk_led_overlay_commit();
     return ZMK_BEHAVIOR_OPAQUE;
 }
@@ -31,14 +31,14 @@ static int released(struct zmk_behavior_binding *binding,
     return ZMK_BEHAVIOR_OPAQUE;
 }
 
-/* Here "pressed" means NUM is on, "released" means NUM is off. */
-static const struct behavior_driver_api num_led_api = {
+/* Here "pressed" means FUN is on, "released" means FUN is off. */
+static const struct behavior_driver_api fun_led_api = {
     .binding_pressed = pressed,
     .binding_released = released,
 };
 
 BEHAVIOR_DT_INST_DEFINE(0, NULL, NULL, NULL, NULL, POST_KERNEL,
-                        CONFIG_KERNEL_INIT_PRIORITY_DEFAULT, &num_led_api);
+                        CONFIG_KERNEL_INIT_PRIORITY_DEFAULT, &fun_led_api);
 
 #if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
 
@@ -49,7 +49,7 @@ BEHAVIOR_DT_INST_DEFINE(0, NULL, NULL, NULL, NULL, POST_KERNEL,
 
 static int num_led_listener(const zmk_event_t *eh) {
     static bool was_on;
-    bool on = zmk_keymap_layer_active(NUM_LAYER);
+    bool on = zmk_keymap_layer_active(FUN_LAYER);
 
     if (on != was_on) {
         struct zmk_behavior_binding binding = {
@@ -67,8 +67,8 @@ static int num_led_listener(const zmk_event_t *eh) {
     return ZMK_EV_EVENT_BUBBLE;
 }
 
-ZMK_LISTENER(num_led, num_led_listener);
-ZMK_SUBSCRIPTION(num_led, zmk_layer_state_changed);
+ZMK_LISTENER(fun_led, fun_led_listener);
+ZMK_SUBSCRIPTION(fun_led, zmk_layer_state_changed);
 
 #endif /* central */
 #endif /* DT_HAS_COMPAT_STATUS_OKAY */
