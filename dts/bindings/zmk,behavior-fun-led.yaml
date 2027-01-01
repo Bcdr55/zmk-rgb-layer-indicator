@@ -1,5 +1,5 @@
-description: Lights an LED on the right half while the NUM layer is active
+description: Lights an LED on the right half while the FUN layer is active
 
-compatible: "zmk,behavior-num-led"
+compatible: "zmk,behavior-fun-led"
 
 include: zero_param.yaml
