@@ -19,7 +19,7 @@
 
 static int pressed(struct zmk_behavior_binding *binding,
                    struct zmk_behavior_binding_event event) {
-    zmk_led_overlay_set(SLOT, FUN_LED, zmk_led_overlay_hsb(190, 100, 30));
+    zmk_led_overlay_set(SLOT, FUN_LED, zmk_led_overlay_hsb(330, 100, 100));
     zmk_led_overlay_commit();
     return ZMK_BEHAVIOR_OPAQUE;
 }
