@@ -14,7 +14,7 @@
 #if DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT)
 
 #define FUN_LAYER 4 /* your FUN layer number, counting from 0 */
-#define NUM_LED 21  /* LED index on the right half */
+#define FUN_LED 21  /* LED index on the right half */
 #define SLOT 1      /* overlay slot not used by your other indicators */
 
 static int pressed(struct zmk_behavior_binding *binding,
@@ -47,7 +47,7 @@ BEHAVIOR_DT_INST_DEFINE(0, NULL, NULL, NULL, NULL, POST_KERNEL,
 #include <zmk/keymap.h>
 #include <zmk/split/central.h>
 
-static int num_led_listener(const zmk_event_t *eh) {
+static int fun_led_listener(const zmk_event_t *eh) {
     static bool was_on;
     bool on = zmk_keymap_layer_active(FUN_LAYER);
 
