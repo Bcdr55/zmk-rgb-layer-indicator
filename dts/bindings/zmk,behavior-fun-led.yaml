@@ -1,0 +1,5 @@
+description: Lights an LED on the right half while the NUM layer is active
+
+compatible: "zmk,behavior-num-led"
+
+include: zero_param.yaml
